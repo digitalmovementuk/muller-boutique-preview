@@ -1,0 +1,54 @@
+/* mobile-tiles-v251.css · v1.0 (12.12.2026)
+   Phone figure tiles for the client cards (v2.5.1). Phones only (same 781 px break as the page's phone layout; tuned at 375 px).
+   Each tile: plain label → big figure → from → to line with timeframe → full-width curve that draws in step with the count-up.
+   Tiles pile up as sticky cards. Reduced motion: plain list, curves shown complete. Desktop untouched.
+   Hooks: .cs, .cs-res, .rc (.lb, .num, .ft, .cv > svg .ar/.ln, i.d0, i.dot), .cs-curves. JS adds html.mt-on on phones.
+   Changelog: v1.0 first version. */
+@media (max-width:781px) {
+  /* No separate 2 x 2 curve grid, no empty row or gap where it was */
+  .ms .cs { grid-template-areas:"top" "ab" "film" "vo" "res" "media"; }
+  .ms .cs .cs-curves { display:none !important; }
+  .ms .cs-res { display:block; background:none; border:0; margin:0; padding:0; }
+
+  /* Tile: same width as the card column, equal insets left and right, nothing cut off */
+  .ms .cs-res .rc { position:sticky; top:calc(clamp(56px, 6.6svh, 80px) + 12px + var(--i, 0) * 14px);
+    box-sizing:border-box; width:100%; min-height:0; margin:0 0 14px; padding:20px 20px 18px; overflow:visible;
+    display:flex; flex-direction:column; justify-content:flex-start; gap:0;
+    background:#0b0b0b; border:1px solid var(--hair); box-shadow:0 -14px 30px rgba(0,0,0,.6); }
+  .ms .cs-res .rc:last-child { margin-bottom:0; }
+
+  /* 1 · what it measures */
+  .ms .cs-res .rc .lb { order:1; font-family:"Söhne","Söhne Buch",system-ui,sans-serif; font-size:16px; line-height:22px;
+    letter-spacing:0; text-transform:none; color:#fff; opacity:1; white-space:normal; }
+  /* 2 · the figure */
+  .ms .cs-res .rc .num { order:2; font-size:52px; line-height:1; margin-top:10px; letter-spacing:-.035em; }
+  /* 3 · from → to with timeframe */
+  .ms .cs-res .rc .ft { order:3; margin-top:10px; font-size:13px; line-height:18px; color:rgba(255,255,255,.72);
+    white-space:normal; overflow:visible; text-overflow:clip; }
+  .ms .cs-res .rc .ft > span[aria-hidden="true"] { color:var(--accent, var(--star)); }
+  /* gain arrow in the accent colour; a pseudo-element, so the count-up (which rewrites the figure's text) can't remove it */
+  .ms .cs-res .rc .num::before { content:"\2191"; display:inline-block; margin-right:6px; font-size:.5em; line-height:1; vertical-align:.5em; color:var(--accent, var(--star)); }
+  /* 4 · the curve: full tile width, 120 px, bold white line, strong fill, glowing end dot */
+  .ms .cs-res .rc .cv { order:4; display:block; position:relative; flex:none; width:100%; height:120px; min-height:0; margin:18px 0 6px; color:#fff; }
+  .ms .cs-res .rc .cv svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+  .ms .cs-res .rc .cv .ln { stroke:#fff; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
+  .ms .cs-res .rc .cv .ar { fill:url(#mtFill); }
+  .ms .cs-res .rc .cv .d0 { width:8px; height:8px; border:1px solid rgba(255,255,255,.7); background:#0b0b0b; }
+  .ms .cs-res .rc .cv .dot { width:12px; height:12px; border-radius:50%; background:var(--accent, var(--star));
+    box-shadow:0 0 0 3px rgba(0,0,0,.55), 0 0 12px 3px var(--accent, var(--star)); }
+
+  /* Drawing is run by the partial's script on phones (html.mt-on): no CSS transitions fighting it */
+  html.mt-on .ms .cs-res .rc .cv .ln { stroke-dasharray:none; stroke-dashoffset:0 !important; transition:none !important; }
+  html.mt-on .ms .cs-res .rc .cv .ar, html.mt-on .ms .cs-res .rc .cv .dot { transition:none !important; }
+  html.mt-on .ms .cs-res .rc .cv svg { clip-path:inset(-12px 100% -12px -12px); }
+  html.mt-on .ms .cs-res .rc .cv .dot { opacity:0 !important; }
+  html.mt-on .ms .cs-res .rc.mt-go .cv .ar { opacity:1 !important; }
+  html.mt-on .ms .cs-res .rc.mt-go .cv .dot { opacity:1 !important; }
+}
+@media (max-width:781px) and (prefers-reduced-motion: reduce) {
+  /* Plain list: no pile-up, no movement, curves complete */
+  .ms .cs-res .rc { position:static !important; box-shadow:none; margin-bottom:12px; }
+  html.mt-on .ms .cs-res .rc .cv svg, .ms .cs-res .rc .cv svg { clip-path:none !important; }
+  .ms .cs-res .rc .cv .ln { stroke-dashoffset:0 !important; }
+  .ms .cs-res .rc .cv .ar, .ms .cs-res .rc .cv .dot { opacity:1 !important; }
+}

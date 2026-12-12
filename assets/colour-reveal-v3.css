@@ -1,0 +1,9 @@
+/* colour-reveal-v3.css v3.0 (11.12.2026) · pairs with colour-reveal-v3.js
+   Same layers as v2: the colour copy is see-through (opacity 0) and only ever read by the canvas;
+   the canvas sits right above the black-and-white video, below the dark layer and all text, and never
+   catches clicks. It shows the colour footage untouched: no blend mode, no filter, full opacity, and no
+   transition, so the window appears and disappears in the same frame as the pointer. */
+.hero .cr-colour { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 50%; pointer-events:none; opacity:0; }
+.hero .cr-canvas { position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none;
+  opacity:1; mix-blend-mode:normal; filter:none; transition:none; }
+.hero[data-colour="bw"] .cr-canvas { visibility:hidden; }

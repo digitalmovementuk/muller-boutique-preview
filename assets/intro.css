@@ -1,0 +1,42 @@
+/* Müller intro v1.1 (11.12.2026): title sequence over the hero, once per browser session.
+   Drop-in: head block (Kursiv preload, this file, the small decision script), <div class="ix" id="ix" aria-hidden="true"></div>
+   right after <body>, intro.js before </body>. Timeline and easings: MOTION-SPEC.md. Only transform, opacity and clip-path move. */
+.ix { display:none; }
+html.ix-run .ix, .ix.ix-on { display:block; }
+.ix { position:fixed; inset:0; z-index:2147483600; overflow:hidden; background:#000; contain:strict; cursor:default;
+  -webkit-tap-highlight-color:transparent; -webkit-user-select:none; user-select:none; }
+.ix.ix-built { background:transparent; }
+.ix > * { position:absolute; pointer-events:none; }
+/* Black veil over the film: lifts while the field opens, so the film fades up from black */
+.ix-veil { inset:0; background:#000; opacity:.55; }
+/* The black field, cut in two along the hairline */
+.ix-p { left:0; right:0; background:#000; will-change:transform; }
+.ix-top { top:0; }
+.ix-bot { bottom:0; }
+.ix-grain { inset:-80px; opacity:0; background-repeat:repeat; will-change:transform, opacity; }
+/* The hairline the name rises out of */
+.ix-line { left:0; right:0; height:1px; transform:scaleX(0); transform-origin:0 50%; will-change:transform, opacity;
+  background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.78) 14%, rgba(255,255,255,.78) 86%, rgba(255,255,255,0)); }
+/* Small mono captions above the wordmark's edges */
+.ix-cap { font-family:"Söhne Mono Buch",ui-monospace,Menlo,monospace; font-size:clamp(9px, .72vw, 13px); line-height:1; letter-spacing:.18em;
+  text-transform:uppercase; white-space:nowrap; color:rgba(255,255,255,.74); }
+.ix-cap .ix-mk { display:block; overflow:hidden; padding:.12em 0 .14em; }
+.ix-cap .ix-mk > span { display:block; transform:translateY(145%); }
+/* The wordmark, letter by letter, each letter in its own mask */
+.ix-word { transform-origin:50% 100%; will-change:transform; }
+.ix-g { position:absolute; inset:0; }
+.ix-m { position:absolute; overflow:hidden; }
+.ix-i { position:absolute; inset:0; transform:translateY(101%); will-change:transform; }
+.ix-i.ix-dn { transform:translateY(-101%); }
+.ix-i svg { display:block; width:100%; height:100%; overflow:visible; }
+.ix-i path { fill:#fff; }
+/* The italic line, word by word, on the tagline's exact place */
+.ix-it { margin:0; color:#fff; white-space:nowrap; font-family:"Söhne Buch Kursiv","Söhne Buch","Söhne",Georgia,serif; font-style:italic; font-weight:400;
+  letter-spacing:0; text-shadow:0 0 10px rgba(0,0,0,.35); }
+.ix-it .ix-ln { display:block; }
+.ix-it .ix-mk { display:inline-block; overflow:hidden; vertical-align:top; padding:0 .12em .18em 0; margin:0 -.12em -.18em 0; }
+.ix-it .ix-mk > span { display:inline-block; transform:translateY(105%); will-change:transform; }
+/* While the intro runs: the page's own wordmark, line and address wait underneath; the top bar's entrance waits for the opening */
+html.ix-run .hero .wordmark, html.ix-run .hero .tagline, html.ix-run .hero .addr, html.ix-run .hero .seen { opacity:0; }
+html.ix-run .hero .tb::before, html.ix-run .hero .tb .rule, html.ix-run .hero .tb .rule::after, html.ix-run .hero .tb .m > * { animation-play-state:paused; }
+.hero .wordmark:focus { outline:none; }
